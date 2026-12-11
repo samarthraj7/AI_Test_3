@@ -11,11 +11,21 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background: #f4f5f7;
+  color: #1f2933;
 }
 
 .todo-app {
   width: min(100% - 2rem, 40rem);
   margin: 4rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.08);
+}
+
+h1 {
+  margin-top: 0;
 }
 
 .todo-form {
@@ -23,14 +33,77 @@ body {
   gap: 0.75rem;
 }
 
+input,
+button {
+  font: inherit;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+}
+
 .todo-form input {
   flex: 1;
   min-width: 0;
+  border: 1px solid #cbd2d9;
+}
+
+button {
+  border: 0;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
 
 .todo-list {
   padding: 0;
+  margin: 1.5rem 0 0;
   list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+.todo-item span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: #9aa5b1;
+}
+
+.todo-item button {
+  padding: 0.3rem 0.6rem;
+  background: transparent;
+  color: #b91c1c;
+}
+
+.todo-item button:hover {
+  background: #fee2e2;
+}
+
+@media (max-width: 30rem) {
+  .todo-app {
+    margin: 1rem auto;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
 }
 
 .visually-hidden {
